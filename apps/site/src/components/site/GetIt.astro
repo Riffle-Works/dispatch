@@ -2,7 +2,7 @@
 import { DMG, VERSION } from '../../lib/downloads';
 import InstallCommand from './InstallCommand.astro';
 
-// The two ways in, side by side: the DMG button and the terminal line.
+// The two ways in, side by side: the DMG button and the Homebrew line.
 ---
 
 <div class="get">
@@ -10,8 +10,8 @@ import InstallCommand from './InstallCommand.astro';
   <span class="or">or paste this in a terminal</span>
   <div class="cmd"><InstallCommand /></div>
   <p class="note">
-    Version {VERSION}, one universal build for Apple silicon and Intel Macs. <a href="/download"
-      >What gets installed</a
+    Version {VERSION}, one universal build for Apple silicon and Intel Macs. No Homebrew? <a
+      href="/download#terminal-title">Use the install script</a
     >
   </p>
 </div>

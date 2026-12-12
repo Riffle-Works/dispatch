@@ -41,7 +41,11 @@ export const faqSections: FaqSection[] = [
       ],
       [
         'Do I have to use the Dispatch app?',
-        'No. You can keep the agent you already use, such as Claude Desktop, Cursor, Claude Code, OpenCode, Codex or T3 Code, and connect it to the Dispatch core as an MCP server. It can then read the board, comment on tasks, message your Overseer and ask you for approvals. The app and connected agents use the same core, so you can use both.',
+        'No. You can keep the agent you already use, such as Claude Desktop, Cursor, Claude Code, OpenCode, Codex or T3 Code, and connect it to the Dispatch core as an MCP server: dispatch-core mcp install does it in one step. It can then take tasks from the queue, read the board, comment, message your Overseer and ask you for approvals. The app and connected agents use the same core, so you can use both.',
+      ],
+      [
+        'How do I install it?',
+        'With Homebrew: brew install --cask wsoule/tap/dispatch. Without it, run curl -fsSL https://dispatch.foo/install.sh | sh, or download the DMG. The app updates itself after that.',
       ],
       [
         'Which coding agents does it run?',
@@ -49,7 +53,7 @@ export const faqSections: FaqSection[] = [
       ],
       [
         'When does the Overseer interrupt me?',
-        'Only when a task needs your input: an agent’s question, a tool it wants your approval to run, checks that failed, or a pull request ready to merge. Each shows under Needs you with a button per answer.',
+        'Only when a task needs your input: an agent’s question, a tool it wants your approval to run, checks that failed, or a pull request ready to merge. Each shows in the chat and under Coming in, with a button per answer.',
       ],
       [
         'Does Dispatch block agents for cost or for the files they touch?',
@@ -75,7 +79,7 @@ export const faqSections: FaqSection[] = [
       ],
       [
         'What happens when checks fail?',
-        'The run shows under Needs you. You can send the agent back with a note; it resumes its session with what failed, and its new commits go through the checks again and update the pull request.',
+        'The run shows in Coming in. You can send the agent back with a note; it resumes its session with what failed, and its new commits go through the checks again and update the pull request.',
       ],
     ],
   },
@@ -85,15 +89,15 @@ export const faqSections: FaqSection[] = [
     items: [
       [
         'What does Dispatch run on?',
-        'macOS, as one universal build for Apple silicon and Intel. The app is native, built with GPUI.',
+        'macOS 13 or later, as one universal build for Apple silicon and Intel. The app is built with Tauri and React, and it updates itself.',
       ],
       [
         'What views does it have?',
-        'The Overseer with Needs you, the board, sessions, a run view to talk to an agent about its task, the task page, a terminal, Going out for pull requests, and planning: My week, Allocation, Projects, Timeline and Graph. Each comes in light and dark.',
+        'The Overseer with Coming in and Going out; Issues as a list or a board, with each task opening over the page you are on; Follow-ups; sessions, each with its terminal, background tasks, side chat and browser; runs; Docs; Team; the Hub; and planning: My week, Allocation, Projects, Timeline and Graph. Each comes in light and dark.',
       ],
       [
         'Can I change how the app looks and works?',
-        'Yes. Every panel is a small JavaScript file in your app folder and every theme is a file, so you can edit them yourself or ask Claude to. The window picks up a saved change at once.',
+        'Yes. Every panel is a React component, and a panel file in your app folder adds one or replaces a shipped one. Ask your coding agent in Settings › Change with an agent, or edit the file yourself. The window reloads it as soon as it is saved.',
       ],
     ],
   },

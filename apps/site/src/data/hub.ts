@@ -81,7 +81,3 @@ export function sourceUrl(m: HubMod): string {
 // the name itself is only for display.
 export const ownerUrl = (m: HubMod): string =>
   `https://github.com/${m.repo.split('/')[0]}`;
-
-// The terminal line that installs an entry.
-export const installLine = (m: HubMod): string =>
-  `dispatch-app hub install ${m.id}`;

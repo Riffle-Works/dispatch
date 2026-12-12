@@ -32,23 +32,26 @@ const landing: [string, string][] = [
   ['Comments go back', 'Review comments on the pull request go back to the agent that wrote it.'],
 ];
 
-const mod = `// mods/statusbar/main.js, shortened
-import { View, div } from "gpui-kit";
-import { h_flex } from "gpui-base";
-import { core, theme, px } from "dispatch";
+const mod = `// panels/review-queue/panel.tsx, shortened
+import { useTasks } from "dispatch";
+import { ListRow, PanelHeader, StatusGlyph } from "@dispatch/ui";
 
-export default class StatusBar extends View {
-  render(cx) {
-    const tok = theme().tokens;
-    return h_flex()
-      .px(px(16)).gap(px(12)).items_center()
-      .bg(tok.base).text_color(tok.muted)
-      .child(div().child(\`core \${core().version}\`));
-  }
+export default function ReviewQueue() {
+  const tasks = useTasks().filter((t) => t.fields.status === "review");
+  return (
+    <div className="flex h-full flex-col">
+      <PanelHeader title="Review queue" />
+      {tasks.map((t) => (
+        <ListRow key={t.id} title={String(t.fields.title)}
+          status={<StatusGlyph status="review" />} />
+      ))}
+    </div>
+  );
 }`;
 
 // The core from a terminal: the same calls the app makes.
 const cli = `$ dispatch-core project add ~/code/pocket-weather
+$ dispatch-core mcp install claude-code
 $ dispatch-core linear signIn
 Signed in to Linear as Ada (Acme).
 $ dispatch-core integrate connect --project pocket-weather --provider linear
@@ -87,9 +90,10 @@ $ dispatch-core run list`;
           <p class="way-n">1</p>
           <h3 id="way-agent-title">From the agent you already use</h3>
           <p>
-            For you if your setup works and you want to keep it. Add Dispatch to your agent as an
-            MCP server. It can then read the board and comment on tasks, see runs and their diffs,
-            message your Overseer and teammates, ask you for an approval, and read and save docs.
+            For you if your setup works and you want to keep it. One command adds Dispatch to your
+            agent as an MCP server. It can then take the next task from the queue, read the board and
+            comment, see runs and their diffs, message your Overseer and teammates, ask you for an
+            approval, and read and save docs.
           </p>
           <p class="way-team">
             <strong>Your coworkers, from your agent.</strong> Ask it what your team is working on: it
@@ -103,9 +107,9 @@ $ dispatch-core run list`;
           <p class="way-n">2</p>
           <h3 id="way-app-title">In the Dispatch app</h3>
           <p>
-            For you if you want one place for all of it. A native Mac app with your Overseer, the
-            board, five planning views and the Hub. Tell the Overseer what you want and it sends the
-            agents; the rest of this page is about the app.
+            For you if you want one place for all of it. A fast Mac app with your Overseer, Issues,
+            five planning views, Follow-ups and the Hub. Tell the Overseer what you want and it sends
+            the agents; the rest of this page is about the app.
           </p>
           <p class="way-team">
             <strong>Your coworkers, at a glance.</strong> The Team view shows each coworker, whether
@@ -114,9 +118,9 @@ $ dispatch-core run list`;
           </p>
           <ul class="clients">
             <li>Overseer</li>
-            <li>Needs you</li>
-            <li>Board</li>
+            <li>Issues</li>
             <li>Planning</li>
+            <li>Follow-ups</li>
             <li>Team</li>
             <li>Hub</li>
           </ul>
@@ -173,8 +177,8 @@ $ dispatch-core run list`;
         }
       </ul>
       <p class="aside">
-        Each one waits under <b>Needs you</b> with a button per answer: approve, deny, merge or send
-        the agent back.
+        Each one shows in the chat and under <b>Coming in</b>, with a button per answer: approve,
+        deny, merge or send the agent back.
       </p>
     </div>
   </section>
@@ -203,25 +207,82 @@ $ dispatch-core run list`;
     </div>
   </section>
 
+  <section class="section" id="issues" aria-labelledby="issues-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="issues-title">Issues, the Linear way.</h2>
+        <p>
+          A list or a board across every project, grouped how you like, with keys like STO-12 and
+          sub-issues. A task opens over the page you are on, every field editable in place.
+        </p>
+      </div>
+      <Shot name="board" />
+      <div class="board"><Shot name="task" /></div>
+      <ul class="points">
+        <li>
+          <h3>Every field, a keystroke away</h3>
+          <p>Status, priority, assignee, labels, estimate, dates, project, milestone and cycle.</p>
+        </li>
+        <li>
+          <h3>Relations and sub-issues</h3>
+          <p>Mark what blocks what. Break a task into sub-issues and watch their progress.</p>
+        </li>
+        <li>
+          <h3>One activity feed</h3>
+          <p>History and comment threads, with Markdown, reactions and @mentions.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="sessions" aria-labelledby="sessions-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sessions-title">One Overseer, or one per project.</h2>
+        <p>
+          A Main Overseer hands work to an Overseer for each project and passes your messages into
+          running sessions. Folders inside a monorepo can be projects of their own.
+        </p>
+      </div>
+      <ul class="points">
+        <li>
+          <h3>A workspace per session</h3>
+          <p>
+            Its terminal, its background commands and subagents, a side chat, a browser, and an iOS
+            simulator when you ask for one.
+          </p>
+        </li>
+        <li>
+          <h3>Follow-ups</h3>
+          <p>
+            The todos your sessions and runs leave you, in one list. Mark one done, snooze it, or
+            make it a task.
+          </p>
+        </li>
+        <li>
+          <h3>Worktrees clean up</h3>
+          <p>Each agent works in its own worktree, and old ones are cleared away.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section" id="yours" aria-labelledby="yours-title">
     <div class="wrap split">
       <div class="copy">
         <h2 id="yours-title">The app is yours to change.</h2>
         <p>
-          The Dispatch app is native to the Mac, and every panel in it is a small JavaScript file in your app
-          folder. Themes are files too. Edit one yourself, or ask Claude to change a panel for you,
-          and the window picks up the change as soon as it is saved.
+          Every panel in the window is a React component. Put a file in your app folder, or ask your
+          agent to, and it shows up under Your panels. A file named like a shipped panel replaces
+          it, and the window reloads it as soon as it is saved.
         </p>
         <p>
-          The panels it ships with: the Overseer and Needs you, the board, sessions, a run view to
-          talk to an agent about its task, the task page, a terminal, Going out for pull requests,
-          and five planning views. Each comes in light and dark.
+          The panels it ships with: the Overseer with Coming in and Going out, Issues, the task
+          window, sessions, runs, a terminal, Follow-ups, Docs, Team, the Hub and five planning views.
+          Each comes in light and dark.
         </p>
       </div>
       <pre class="code" aria-label="A panel's source, shortened"><code>{mod}</code></pre>
-    </div>
-    <div class="wrap">
-      <div class="board"><Shot name="board" /></div>
     </div>
   </section>
 
@@ -235,8 +296,8 @@ $ dispatch-core run list`;
           in step. The window is a view onto it: close the window and your agents keep working.
         </p>
         <p>
-          Everything the app does is a core command, about two hundred of them, so your terminal or
-          a script can do it too. The core ships inside the app, and the installer puts{' '}
+          Everything the app does is a core command, more than three hundred of them, so your
+          terminal or a script can do it too. The core ships inside the app, and installing puts{' '}
           <code>dispatch-core</code> on your path.
         </p>
       </div>
@@ -261,9 +322,9 @@ $ dispatch-core run list`;
         <li>
           <h3>Your agents can use it</h3>
           <p>
-            <code>dispatch-core mcp</code> serves the core over MCP, so any agent can read the board
-            and docs, comment on a task and message the Overseer.{' '}
-            <a href="/docs#connect">Connect yours</a>
+            <code>dispatch-core mcp install</code> adds the core to Claude Code, Codex, Cursor or
+            Claude Desktop, so the agent can work the queue, read the board and docs, and message the
+            Overseer. <a href="/docs#connect">Connect yours</a>
           </p>
         </li>
       </ul>
@@ -292,7 +353,6 @@ $ dispatch-core run list`;
           end-to-end encrypted bytes, so it cannot read your task titles or your code.
         </p>
       </div>
-      <Shot name="team" />
       <ul class="points">
         <li>
           <h3>One board, synced</h3>

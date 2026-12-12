@@ -14,7 +14,7 @@ import { TEAM_SERVER } from '../lib/downloads';
         <h1>Privacy</h1>
         <p class="lede">
           This page covers this website, dispatch.foo. The hosted team server has its own policy.
-          Last updated 12 November 2026.
+          Last updated 12 December 2026.
         </p>
       </div>
 
@@ -41,6 +41,10 @@ import { TEAM_SERVER } from '../lib/downloads';
           telemetry. It talks to services only when you use them, with your own accounts: your
           coding agent’s provider through the agent you run, GitHub for pull requests, and Linear if
           you connect a project to it.
+        </p>
+        <p>
+          To update itself, it asks GitHub for the list of releases. The Hub, when you open it,
+          fetches its list from dispatch.foo and a mod’s code from GitHub, which see those requests.
         </p>
 
         <h2>The team server</h2>

@@ -13,98 +13,84 @@ export interface Shot {
 export const WIDTHS = [900, 1600] as const;
 
 export const shots = {
-  // The home page hero: the Overseer flagging a task that needs you.
+  // The home page hero: the Overseer between Coming in and Going out.
   hero: {
     file: 'overseer',
     width: 1600,
-    height: 997,
-    alt: 'Dispatch with its sidebar and the Overseer in the middle: you asked it to add offline mode, it planned a milestone and sent an agent, and it flags a tool approval. Coming in lists that approval with Approve, Approve session and Deny; Going out lists two agents still working.',
+    height: 1000,
+    alt: 'Dispatch with the Overseer in the middle. Asked what needs you, it lists three tasks by name, then sends an agent on the expired card token, and that agent’s request to run the checkout tests waits in the chat with Approve, Approve for session and Deny. Coming in, on the left, holds the same approval and a finished task to merge; Going out, on the right, lists two agents working and one task ready to land.',
   },
-  // A finished run: its log, the reviewer's note, the diff and Merge.
+  // A finished run: its log, the diff, its checks and Merge.
   run: {
     file: 'run',
     width: 1600,
-    height: 997,
-    alt: "A finished run in the middle of Dispatch: the agent's change to the forecast code and its new test as a diff, and a Ready to merge box with Merge and Dismiss.",
+    height: 1000,
+    alt: 'A finished run in Dispatch: the agent’s steps on the flaky price test, the diff of its change, a passed test check, and Merge and Dismiss under Ready to land.',
   },
-  // The board, one of the panels people change.
+  // Issues across every project, grouped by status.
   board: {
     file: 'board',
     width: 1600,
-    height: 997,
-    alt: 'Issues for the storefront project in Dispatch, with the sidebar on the left: tasks grouped by draft, ready, working, review and landed, each with its labels and status.',
+    height: 1000,
+    alt: 'Issues in Dispatch across three projects, grouped into Draft, Ready, Working and In review, each row with its key, title, labels, points and assignee.',
   },
-  // A teammate's window: their agents show under Sessions.
-  team: {
-    file: 'team',
+  // A task open in the modal over Issues.
+  task: {
+    file: 'task',
     width: 1600,
-    height: 980,
-    alt: "Bob's Team view: his teammate Ada, online, with her two agents at work, a message she sent him with Reply and Mark handled, and a message box open under one of her agents.",
+    height: 1000,
+    alt: 'A task open in a window over the Issues list: its Markdown description with a checklist and code, three sub-issues with their progress, the two tasks it blocks, and a comment. On the right, its status, priority, assignee, estimate, labels, project and milestone, each editable in place.',
   },
   week: {
     file: 'week',
     width: 1600,
-    height: 997,
-    alt: 'My week: one person’s open tasks this week and later, grouped by milestone with due dates and progress, against their capacity in points.',
+    height: 1000,
+    alt: 'My week for one person: four tasks in the Saved cards milestone, due this week and at risk, then three in later milestones, against 6 of their 13 points this week.',
   },
   allocation: {
     file: 'allocation',
     width: 1600,
-    height: 997,
-    alt: 'Allocation: a preview of which unassigned tasks would go to whom in each project’s next milestone, and each person’s load against their capacity.',
+    height: 1000,
+    alt: 'Allocation: who would get each unassigned task in four projects’ next milestones, with points, and each person’s load against their capacity, under an Allocate 5 button.',
   },
   projects: {
     file: 'projects',
     width: 1600,
-    height: 997,
-    alt: 'Projects: each project and milestone under its initiative, with its lead, dates, standing and progress, beside warnings such as slipping milestones and people over capacity.',
+    height: 1000,
+    alt: 'Projects: four projects and their milestones under the Holiday season initiative or none, each with its lead, dates, days left, standing and progress, beside warnings for a slipping milestone and an overdue project.',
   },
   timeline: {
     file: 'timeline',
     width: 1600,
-    height: 997,
-    alt: 'Timeline: six projects as lanes of milestone bars from November to January, with a line for today and labels for what is at risk or overdue.',
+    height: 1000,
+    alt: 'Timeline: four projects as lanes of milestone bars from late November to February, a line for today, and each bar marked on track, at risk or overdue.',
   },
   graph: {
     file: 'graph',
     width: 1600,
-    height: 997,
-    alt: 'Graph at the Projects level: a card for each project with its landed count and progress, beside the longest open chain and the tasks ready to start.',
-  },
-  // The Projects menu at the top of the sidebar.
-  picker: {
-    file: 'picker',
-    width: 1600,
-    height: 1005,
-    alt: 'The Projects menu open from the top of the sidebar: api-gateway, docs-site, pocket-weather and storefront, each with its folder, storefront checked, and Add project… at the bottom.',
+    height: 1000,
+    alt: 'Graph at the milestone level: seven milestones as cards with their progress, arrows for what waits on what, and beside them the longest open chain, the tasks ready to start and the two that need you.',
   },
   // Settings › Linear, before signing in.
   linear: {
     file: 'linear',
     width: 1600,
-    height: 338,
-    alt: 'The Linear section of Settings: a line about two-way sync and choosing the workspace in your browser, and a Sign in to Linear button.',
+    height: 1000,
+    alt: 'Settings in Dispatch, with pages grouped under General, Work, Connections and Customize. The Linear page is open, with a Sign in to Linear button.',
   },
-  // The Hub panel in the app, listing mods from dispatch.foo/hub.
+  // The Hub in Settings, listing mods from dispatch.foo/hub.
   hub: {
     file: 'hub',
     width: 1600,
-    height: 997,
-    alt: 'The Hub in Dispatch: panels, themes and layouts other people made, each with its kind, a one-line summary, its author and a Preview button.',
+    height: 1000,
+    alt: 'The Hub in Dispatch’s Settings: a panel, a theme and a layout other people made, each with a one-line summary, its author and a Preview button.',
   },
   // A mod's preview before it installs: where it comes from and its code.
   hubPreview: {
     file: 'hub-preview',
     width: 1600,
-    height: 997,
-    alt: 'The Hub previewing the Today panel: where it comes from and the commit it is pinned to, a warning to read the code first, Install Today, View on GitHub, and the panel’s main.js in full.',
-  },
-  // A teammate's message waiting under Coming in.
-  teamComingin: {
-    file: 'team-comingin',
-    width: 1600,
-    height: 980,
-    alt: "Bob's Overseer screen: under Coming in, Teammates waiting on you holds Ada's question with Reply and Mark handled, and the Overseer sums up what Ada's agents are doing.",
+    height: 1000,
+    alt: 'The Hub previewing the Today panel: who made it and the commit it is pinned to, a warning to read the code first, Install Today, View on GitHub, and the panel’s code in full.',
   },
 } satisfies Record<string, Shot>;
 

@@ -10,6 +10,14 @@ export interface Release {
 export const releases: Release[] = [
   {
     v: VERSION,
+    title: 'Hub panels, and names instead of ids',
+    points: [
+      'A panel installed from the Hub shows under Your panels, with Open and Remove.',
+      'My week, Graph, the run view, Allocation, Issues and Follow-ups show task keys and names, never internal ids.',
+    ],
+  },
+  {
+    v: '1.0.11',
     title: 'Tasks open where you are',
     points: [
       'A task opens in a window over the page you are on, and closes back to it.',

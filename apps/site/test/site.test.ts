@@ -97,11 +97,11 @@ test('every page has its own canonical, and no line break swallows a space', asy
   }
 });
 
-test('pricing names Solo and Team at $10 per seat', async () => {
+test('pricing names Solo and Team, both free', async () => {
   const pricing = await page('/pricing/index.html');
   expect(pricing).toContain('Solo');
-  expect(pricing).toContain('$10');
-  expect(pricing).toContain('per seat per month');
+  expect(pricing).toContain('free, for every seat');
+  expect(pricing).not.toContain('$10');
 });
 
 test('docs give the real team sign-in steps', async () => {

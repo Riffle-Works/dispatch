@@ -10,12 +10,9 @@ export interface FaqSection {
 export const pricingFaq: [string, string][] = [
   [
     'How much does Dispatch cost?',
-    'Solo is free: your machine, your agents and every local feature. Team is $10 per seat per month on the hosted team server, billed through Stripe.',
+    'Nothing. Solo is free: your machine, your agents and every local feature. Team is free too, on the hosted team server.',
   ],
-  [
-    'Is there a free tier for teams?',
-    'No. Every seat on Team is paid. Working alone stays free for as long as you like.',
-  ],
+  ['Is there a free tier for teams?', 'Yes. Every seat on Team is free.'],
   [
     'Do I pay for my agents through Dispatch?',
     'No. Claude Code and Codex run with your own sign-in or API key, so their usage is billed by their makers, as it is today.',

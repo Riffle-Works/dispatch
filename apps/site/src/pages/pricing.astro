@@ -20,8 +20,8 @@ const plans = [
   },
   {
     name: 'Team',
-    price: '$10',
-    per: 'per seat per month, billed through Stripe',
+    price: '$0',
+    per: 'free, for every seat',
     points: [
       'Everything in Solo, for each person',
       'The hosted team server at team.dispatch.foo',
@@ -36,18 +36,17 @@ const plans = [
 ---
 
 <Landing
-  title="Pricing: Dispatch is free alone, $10 per seat for teams"
-  description="Solo is free with every local feature. Team is $10 per seat per month on the hosted team server."
+  title="Pricing: Dispatch is free, alone or with a team"
+  description="Solo and Team are both free. Team adds the hosted team server."
   path="/pricing"
   jsonLd={[faqPage(pricingFaq)]}
 >
   <div class="page">
     <div class="wrap">
       <div class="page-head">
-        <h1>Free on your own. $10 a seat with a team.</h1>
+        <h1>Free on your own. Free with a team.</h1>
         <p class="lede">
-          Everything that runs on your machine is free. You pay only for the hosted server a team
-          shares.
+          Everything that runs on your machine is free, and so is the hosted server a team shares.
         </p>
       </div>
 

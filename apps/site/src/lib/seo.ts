@@ -72,9 +72,9 @@ export function softwareApplication() {
       {
         '@type': 'Offer',
         name: 'Team',
-        price: '10',
+        price: '0',
         priceCurrency: 'USD',
-        description: 'Per seat per month, on the hosted team server.',
+        description: 'Free for every seat, on the hosted team server.',
         url: `${SITE}/pricing`,
       },
     ],

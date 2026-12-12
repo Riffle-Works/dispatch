@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
 
 There are two ways to use it, on the same core and from the same install: (1) keep the agent you already use (Claude Desktop, Cursor, Claude Code, OpenCode, Codex, T3 Code or any MCP client) and add the Dispatch core as a stdio MCP server, with \`dispatch-core mcp install <claude-code|codex|cursor|claude-desktop>\` or by hand as \`{"command": "dispatch-core", "args": ["mcp"]}\`, so it can take tasks from the queue, read the board and tasks, comment, see runs and diffs, message the Overseer and teammates, ask the person for approvals, and use docs, shared memory and Linear ([setup per client](${SITE}/docs#connect)); or (2) use the Dispatch app, a Mac app with the Overseer, Issues, planning views, Follow-ups and the Hub.
 
-Current version: ${VERSION}. Platform: macOS 13 or later (one universal build for Apple silicon and Intel). The app updates itself. Solo use is free; Team is $10 per seat per month.
+Current version: ${VERSION}. Platform: macOS 13 or later (one universal build for Apple silicon and Intel). The app updates itself. Solo and Team are both free.
 
 ## What Dispatch does
 
@@ -43,7 +43,7 @@ Current version: ${VERSION}. Platform: macOS 13 or later (one universal build fo
 ## Pricing and licensing
 
 - Solo: free. Your machine, your agents, every local feature.
-- Team: $10 per seat per month on the hosted team server, billed through Stripe. No free seats.
+- Team: free for every seat, on the hosted team server.
 - The core (daemon, CLI, protocol) is Apache-2.0. The desktop app is FSL-1.1-ALv2 and becomes Apache-2.0 two years after each release. The team server is under the Elastic License 2.0.
 
 ## Common questions

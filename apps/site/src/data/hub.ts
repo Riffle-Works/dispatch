@@ -15,7 +15,7 @@ export interface HubMod {
   repo: string;
   // The full 40-hex commit the install is pinned to.
   commit: string;
-  // In the repo: a panel's folder (holding main.js), or a theme's or layout's .json file.
+  // In the repo: a panel's folder (holding panel.tsx), or a theme's or layout's .json file.
   path: string;
   // The day it was listed, YYYY-MM-DD.
   added: string;
@@ -30,6 +30,7 @@ export const KINDS: { kind: ModKind; title: string }[] = [
 ];
 
 const EXAMPLES = '5a67680e61b198a18fefead6b1ac94eebb1821e3';
+const TODAY = '3bb3f767bcc9d71cf13582d38b1e2cf71803baca';
 
 export const hubMods: HubMod[] = [
   {
@@ -40,7 +41,7 @@ export const hubMods: HubMod[] = [
       'Lists the runs that landed or opened a pull request since midnight, newest first.',
     author: 'turkey',
     repo: 'wsoule/dispatch',
-    commit: EXAMPLES,
+    commit: TODAY,
     path: 'hub/examples/today',
     added: '2026-11-17',
   },

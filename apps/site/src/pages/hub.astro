@@ -65,7 +65,11 @@ const groups = KINDS.map((k) => ({
                     By <a href={ownerUrl(m)}>{m.author}</a> ·{' '}
                     <a href={sourceUrl(m)}>Source</a> · <span class="mono">{m.commit.slice(0, 7)}</span>
                   </p>
-                  <p class="meta">Install it from Settings › Hub in the app.</p>
+                  <p class="meta">
+                    {m.kind === 'panel'
+                      ? 'Install it from Settings › Hub in the app.'
+                      : 'The app can’t use themes or layouts yet.'}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -76,14 +80,13 @@ const groups = KINDS.map((k) => ({
       <div class="prose">
         <h2 id="submit">Submit a mod</h2>
         <p>
-          Put your mod in a public GitHub repo. A panel is a folder holding <code>main.js</code> and,
-          if it draws its own icons, an <code>icons/</code> folder; it can import only files inside
-          that folder, so copy in <code>ui.js</code> if you use it. A theme or a layout is one JSON
-          file.
+          Put your mod in a public GitHub repo. A panel is a folder holding <code>panel.tsx</code>, a
+          React component that may import only <code>react</code>, <code>dispatch</code> and{' '}
+          <code>@dispatch/ui</code>. A theme or a layout is one JSON file.
         </p>
         <p>
           Each submission is reviewed before it is listed. A reviewer installs it at the commit you
-          give and checks that it loads, that it does what its summary says, and that its code holds
+          give and checks that it shows under Your panels, that it does what its summary says, and that its code holds
           no surprises.
         </p>
 
@@ -131,7 +134,7 @@ const groups = KINDS.map((k) => ({
               name="path"
               required
               pattern="[^/].*"
-              placeholder="mods/today, or themes/dusk.json"
+              placeholder="panels/today, or themes/dusk.json"
               autocomplete="off"
             />
           </label>

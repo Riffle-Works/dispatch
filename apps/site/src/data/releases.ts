@@ -10,6 +10,106 @@ export interface Release {
 export const releases: Release[] = [
   {
     v: VERSION,
+    title: 'Tasks open where you are',
+    points: [
+      'A task opens in a window over the page you are on, and closes back to it.',
+      'Every field is editable in place: title, description, status, priority, assignee, estimate, dates, labels and placement.',
+      'Descriptions and comments render Markdown.',
+    ],
+  },
+  {
+    v: '1.0.10',
+    title: 'An Overseer per project, and a workspace per session',
+    points: [
+      'The Overseer names tasks and projects instead of ids, asks for approvals with buttons in the chat, keeps your past conversations and shows its project in the header.',
+      'A Main Overseer hands work to an Overseer per project and passes your messages into running sessions. Folders inside a monorepo can be projects.',
+      'Each session has panes for its terminal, its background commands and subagents, a side chat, a browser and an iOS simulator when you ask for one.',
+      'Old worktrees are cleaned up, with a Worktrees page in Settings to see and set it.',
+      'A guided setup, notifications you can dismiss, and an Overseer that can delete sessions.',
+      'Linear sync fixes, and fields edit both ways.',
+    ],
+  },
+  {
+    v: '1.0.9',
+    title: 'Follow-up fixes',
+    points: [
+      'The welcome shows only on new installs.',
+      'Removing a project closes its follow-ups.',
+      'Follow-up actions say when they fail, and making one a task never makes two.',
+    ],
+  },
+  {
+    v: '1.0.8',
+    title: 'A first-run welcome',
+    points: [
+      'New installs get a welcome: look, agents, notifications, your projects, your iPhone and a few keys.',
+      'One click connects Claude Code, Codex, Cursor and Claude Desktop to Dispatch.',
+      'Pin any page to the sidebar.',
+      'Settings are laid out like Linear’s, with Customize inside.',
+      'New tasks show their key, like STO-12, right away.',
+    ],
+  },
+  {
+    v: '1.0.7',
+    title: 'Follow-ups, and a quieter sidebar',
+    points: [
+      'Follow-ups: the todos your sessions and runs leave you, in one list. Mark one done, snooze it or make it a task.',
+      'The sidebar keeps Overseer, Issues, My week, Follow-ups and your projects. The rest is under More or ⌘K.',
+      'The Overseer opens as the conversation alone; ⌘[ and ⌘] bring back Coming in and Going out.',
+    ],
+  },
+  {
+    v: '1.0.6',
+    title: 'Issues, the Linear way',
+    points: [
+      'A list and a board with grouping, ordering, drag and drop, nested sub-issues and keys like STO-123.',
+      'An issue page where every field is editable, with relations, attachments and links.',
+      'One activity feed with history and comment threads, reactions and @mentions.',
+      'Property pickers for status, priority, assignee, labels, estimate, due date, project, milestone and cycle, each a keystroke away.',
+      'Under it: saved views, cycles, triage, templates, recurring tasks, an inbox, GitHub links and a full Linear import.',
+    ],
+  },
+  {
+    v: '1.0.5',
+    title: 'A new window',
+    points: [
+      'Dispatch moves to a fast, dense window built with Tauri and React, with every panel brought over.',
+      'Graph is back: tasks laid out by what blocks what, with pan, zoom and Copy as Mermaid.',
+      'Pair your iPhone from Settings with a QR code.',
+      'Browse, preview, install and remove mods from the Hub.',
+    ],
+  },
+  {
+    v: '1.0.4',
+    title: 'Any agent works the queue',
+    points: [
+      'One command, dispatch-core mcp install, adds Dispatch to Claude Code, Codex, Cursor or Claude Desktop.',
+      'Agents take work from the queue: next task, claim, release and edit.',
+      'Agents ask the Overseer for new tasks instead of making them.',
+      'The Overseer says what it waits on you for.',
+    ],
+  },
+  {
+    v: '1.0.3',
+    title: 'No more freezes',
+    points: [
+      'The core no longer freezes when an Overseer conversation ends while it waits on you.',
+      'One stuck call cannot stall the others, and a stop signal always stops the core.',
+      'Phone pairing shows a QR code.',
+    ],
+  },
+  {
+    v: '1.0.2',
+    title: 'The app updates itself',
+    points: [
+      'Dispatch offers each new release and installs it. Running agents keep running.',
+      'Customize: one place for your coding agent, your mods, the Hub and undo.',
+      'Nine bugs fixed that real Claude Code, Codex and Overseer runs found.',
+      'Agents ask the Overseer for a task, and it makes one, points to one that exists, or says why not.',
+    ],
+  },
+  {
+    v: '1.0.1',
     title: 'Your team, and agents that talk',
     points: [
       'The Team view: each coworker, whether they are online, and their agents live. Follow a run, leave a note on its task, or message the agent.',

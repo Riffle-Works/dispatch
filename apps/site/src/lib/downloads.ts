@@ -7,7 +7,8 @@ export const RELEASES = 'https://github.com/wsoule/dispatch/releases';
 
 export const DMG = `${RELEASES}/download/app-v${VERSION}/Dispatch_${VERSION}_universal.dmg`;
 
-// The macOS install line. public/install.sh is added separately.
+// The macOS install lines: Homebrew first, the script for Macs without it.
+export const BREW = 'brew install --cask wsoule/tap/dispatch';
 export const INSTALL = 'curl -fsSL https://dispatch.foo/install.sh | sh';
 
 export const TEAM_SERVER = 'https://team.dispatch.foo';

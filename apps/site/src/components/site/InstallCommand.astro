@@ -1,14 +1,14 @@
 ---
-import { INSTALL } from '../../lib/downloads';
+import { BREW } from '../../lib/downloads';
 
-// A one-line command with a copy button: by default the macOS install, which
+// A one-line command with a copy button: by default the Homebrew install, which
 // the home hero, the closing section and /download show; /hub passes each
 // mod's install line.
 interface Props {
   command?: string;
   label?: string;
 }
-const { command = INSTALL, label = 'Copy the install command' } = Astro.props;
+const { command = BREW, label = 'Copy the install command' } = Astro.props;
 ---
 
 <div class="install">

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 import { shots, WIDTHS } from '../src/data/shots';
 import type { Shot } from '../src/data/shots';
-import { DMG, INSTALL, VERSION } from '../src/lib/downloads';
+import { BREW, DMG, INSTALL, VERSION } from '../src/lib/downloads';
 
 const page = async (path: string): Promise<string> => {
   const file = Bun.file(new URL(`../dist${path}`, import.meta.url));
@@ -26,8 +26,8 @@ const PAGES = [
   'privacy',
 ];
 
-test('the home page leads with the install line and the DMG', () => {
-  expect(html).toContain(INSTALL);
+test('the home page leads with the Homebrew line and the DMG', () => {
+  expect(html).toContain(BREW);
   expect(html).toContain(`href="${DMG}"`);
 });
 
@@ -44,7 +44,6 @@ test('no page promises what the new product dropped', async () => {
       'app.dispatch.foo',
       'license key',
       'relay',
-      'brew install',
       'demo.dispatch.foo',
       '/clips',
       'three people',
@@ -203,6 +202,7 @@ test('llms.txt briefs AI answer engines with the version and install line', asyn
   const llms = await page('/llms.txt');
   expect(llms.startsWith('# Dispatch\n\n> ')).toBe(true);
   expect(llms).toContain(`Current version: ${VERSION}.`);
+  expect(llms).toContain(BREW);
   expect(llms).toContain(INSTALL);
   expect(llms).toContain('### The basics');
 });

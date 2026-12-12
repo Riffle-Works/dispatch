@@ -1,12 +1,12 @@
 ---
 import InstallCommand from '../components/site/InstallCommand.astro';
 import Landing from '../layouts/Landing.astro';
-import { DMG, RELEASES, VERSION } from '../lib/downloads';
+import { DMG, INSTALL, RELEASES, VERSION } from '../lib/downloads';
 ---
 
 <Landing
   title="Download Dispatch for Mac"
-  description={`Install Dispatch ${VERSION} for macOS with one line in Terminal, or download the DMG.`}
+  description={`Install Dispatch ${VERSION} for macOS with Homebrew, or download the DMG.`}
   path="/download"
 >
   <div class="page">
@@ -14,8 +14,8 @@ import { DMG, RELEASES, VERSION } from '../lib/downloads';
       <div class="page-head">
         <h1>Download Dispatch</h1>
         <p class="lede">
-          Version {VERSION} for macOS: one universal build for Apple silicon and Intel Macs. Solo
-          use is free.
+          Version {VERSION} for macOS 13 or later: one universal build for Apple silicon and Intel
+          Macs. It updates itself. Solo use is free.
         </p>
       </div>
 
@@ -27,9 +27,11 @@ import { DMG, RELEASES, VERSION } from '../lib/downloads';
           <p class="file"><code>Dispatch_{VERSION}_universal.dmg</code></p>
         </section>
         <section aria-labelledby="terminal-title">
-          <h2 id="terminal-title">From the terminal</h2>
-          <p>Paste this into Terminal. It downloads the script and runs it.</p>
+          <h2 id="terminal-title">With Homebrew</h2>
+          <p>Paste this into Terminal.</p>
           <InstallCommand />
+          <p>No Homebrew? This script does the same:</p>
+          <InstallCommand command={INSTALL} label="Copy the install script command" />
           <p class="file">
             Read it first: <a href="/install.sh"><code>dispatch.foo/install.sh</code></a>
           </p>
@@ -40,24 +42,23 @@ import { DMG, RELEASES, VERSION } from '../lib/downloads';
         <h2 id="then">Then</h2>
         <ol>
           <li>
-            <strong>Pick a way in.</strong> Keep the agent you already use, such as Claude Desktop,
-            Cursor, Claude Code, Codex or OpenCode, and <a href="/docs#connect">connect it to
-            Dispatch</a> over MCP. Or open the Dispatch app and follow the steps below. Both use the
-            same core, and you can use both.
-          </li>
-          <li>
             <strong>Have an agent ready.</strong> Install Claude Code or Codex and sign in to it the
             way you normally do. Dispatch runs it as its own program, with your account or your key.
           </li>
           <li>
-            <strong>Add a project.</strong> In the app, the welcome card has{' '}
-            <strong>Add a project</strong>: pick the folder of a git repository. From a terminal,
-            run <code>dispatch-core project add &lt;folder&gt;</code>. The Dispatch core
-            that does the work comes inside the app and starts on its own.
+            <strong>Open Dispatch.</strong> The welcome takes about two minutes. One click connects
+            Claude Code, Codex, Cursor and Claude Desktop to Dispatch over MCP, and it brings in your
+            projects. Prefer your own agent? <a href="/docs#connect">Connect it</a> and skip the app.
           </li>
           <li>
-            <strong>Connect Linear, if you use it.</strong> In Settings, choose{' '}
-            <strong>Sign in to Linear</strong> and connect each project to a team.{' '}
+            <strong>Add more projects.</strong> In <strong>Settings › Projects</strong>, choose{' '}
+            <strong>Add a project</strong> and pick the folder of a git repository. From a terminal,
+            run <code>dispatch-core project add &lt;folder&gt;</code>. The Dispatch core that does the
+            work comes inside the app and starts on its own.
+          </li>
+          <li>
+            <strong>Connect Linear, if you use it.</strong> In <strong>Settings › Linear</strong>,
+            choose <strong>Sign in to Linear</strong> and connect each project to a team.{' '}
             <a href="/docs#linear">How the sync works</a>
           </li>
           <li>

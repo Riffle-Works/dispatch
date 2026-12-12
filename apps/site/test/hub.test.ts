@@ -59,14 +59,13 @@ test('/hub/index.json serves exactly the index format', async () => {
   for (const entry of index.mods) expect(Object.keys(entry)).toEqual(FIELDS);
 });
 
-test('/hub lists every mod with its source and install line', async () => {
+test('/hub lists every mod with its source and where to install it', async () => {
   const hub = await Bun.file(
     new URL('../dist/hub/index.html', import.meta.url)
   ).text();
-  for (const m of hubMods) {
-    expect(hub).toContain(`dispatch-app hub install ${m.id}`);
-    expect(hub).toContain(`/${m.commit}/${m.path}`);
-  }
+  for (const m of hubMods) expect(hub).toContain(`/${m.commit}/${m.path}`);
+  expect(hub).toContain('Settings › Hub');
+  expect(hub).not.toContain('dispatch-app hub');
   for (const m of hubMods) {
     expect(hub).toContain(`href="${ownerUrl(m)}"`);
     // The author is a display name, so it never becomes a profile link itself.

@@ -1,14 +1,7 @@
 ---
-import InstallCommand from '../components/site/InstallCommand.astro';
-import { hubMods, installLine, KINDS, ownerUrl, sourceUrl } from '../data/hub';
+import { hubMods, KINDS, ownerUrl, sourceUrl } from '../data/hub';
 import Shot from '../components/site/Shot.astro';
 import Landing from '../layouts/Landing.astro';
-
-// The app's hub commands, as `dispatch-app help` lists them.
-const commands = `dispatch-app hub list
-dispatch-app hub show <id>
-dispatch-app hub install <id>
-dispatch-app hub remove <id>`;
 
 const groups = KINDS.map((k) => ({
   ...k,
@@ -41,23 +34,15 @@ const groups = KINDS.map((k) => ({
       <div class="prose">
         <h2 id="install">Install a mod</h2>
         <p>
-          In the app, open <strong>Settings › Customize this app › Browse the hub</strong>. The app
-          shows every file's code before it installs, and installs that exact commit, so what you
-          read is what runs.
+          In the app, open <strong>Settings › Hub</strong> and choose <strong>Preview</strong>. The
+          app shows every file's code before it installs, and installs that exact commit, so what
+          you read is what runs. Remove a mod from the same page.
         </p>
         <p>
           A mod runs with the same access as the app's own panels, including your projects and your
           team's content. Read it before you install it, as you would a shell script.
         </p>
         <Shot name="hubPreview" sizes="(min-width: 1060px) 42rem, 100vw" />
-        <h3 id="terminal">From a terminal or an agent</h3>
-        <pre><code>{commands}</code></pre>
-        <p>
-          <code>hub show</code> prints every file and its code at the pinned commit, and{' '}
-          <code>hub remove</code> takes a mod back out. An agent asked to “add the Today mod” can
-          run these itself; it should run <code>hub show</code> and read the code before{' '}
-          <code>hub install</code>.
-        </p>
         <p>
           The same list is at <a href="/hub/index.json"><code>/hub/index.json</code></a> for programs:
           each entry names its kind, its repo, the commit it is pinned to and the path of its files.
@@ -80,7 +65,7 @@ const groups = KINDS.map((k) => ({
                     By <a href={ownerUrl(m)}>{m.author}</a> ·{' '}
                     <a href={sourceUrl(m)}>Source</a> · <span class="mono">{m.commit.slice(0, 7)}</span>
                   </p>
-                  <InstallCommand command={installLine(m)} label={`Copy the install command for ${m.name}`} />
+                  <p class="meta">Install it from Settings › Hub in the app.</p>
                 </li>
               ))}
             </ul>
@@ -94,8 +79,7 @@ const groups = KINDS.map((k) => ({
           Put your mod in a public GitHub repo. A panel is a folder holding <code>main.js</code> and,
           if it draws its own icons, an <code>icons/</code> folder; it can import only files inside
           that folder, so copy in <code>ui.js</code> if you use it. A theme or a layout is one JSON
-          file. How each is written is in <a href="/docs#change">Change the app</a> and in the{' '}
-          <code>AGENTS.md</code> in your app folder.
+          file.
         </p>
         <p>
           Each submission is reviewed before it is listed. A reviewer installs it at the commit you

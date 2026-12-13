@@ -6,6 +6,7 @@ import tokensCss from '@dispatch/tokens/tokens.css?raw';
 import { breadcrumbs, ldJson, organization, SITE, website } from '../lib/seo';
 import { themeAwareTokens } from '../lib/themeTokens';
 import '../styles/global.css';
+import PostHog from '../components/PostHog.astro';
 
 // The palette is inlined rather than bundled so that the dark block can be
 // re-emitted under the `data-theme` attribute the nav toggle sets. See
@@ -89,6 +90,7 @@ const ld = ldJson([
         }
       })();
     </script>
+    <PostHog />
   </head>
   <body>
     <slot />

@@ -12,9 +12,40 @@ export interface Shot {
 
 export const WIDTHS = [900, 1600] as const;
 
+// Slots marked placeholder hold a plain labelled frame until the real
+// screenshot is captured; replace their files and alt text together.
 export const shots = {
-  // The home page hero: the Overseer between Coming in and Going out.
-  hero: {
+  // Placeholder: tasks selected, the bottom bar's Dispatch split button open
+  // on its Extra context box.
+  dispatch: {
+    file: 'dispatch-select',
+    width: 1600,
+    height: 1000,
+    alt: 'Placeholder for a screenshot: several tasks selected and dispatched together from the bottom bar, with extra context.',
+  },
+  // Placeholder: teammates online and their agents' messages with yours.
+  team: {
+    file: 'team',
+    width: 1600,
+    height: 1000,
+    alt: 'Placeholder for a screenshot: teammates online, what their agents are doing, and a message between agents.',
+  },
+  // Placeholder: a mod panel, like Today, open in the window.
+  mods: {
+    file: 'mods',
+    width: 1600,
+    height: 1000,
+    alt: 'Placeholder for a screenshot: the Today panel, a mod, open in the Dispatch window.',
+  },
+  // Placeholder: the Mac app and the CLI side by side on the same core.
+  cliApp: {
+    file: 'cli-app',
+    width: 1600,
+    height: 1000,
+    alt: 'Placeholder for a screenshot: the Mac app and a terminal running dispatch-core, showing the same runs.',
+  },
+  // The Overseer between Coming in and Going out.
+  overseer: {
     file: 'overseer',
     width: 1600,
     height: 1000,

@@ -1,26 +1,28 @@
-/* The marketing pages wear the app's own palette and type: soft greys, one
-   indigo for actions, and orange only for what needs a person, the way the
-   app's Overseer flags you. Light or dark follows the OS until the nav toggle
-   stores a choice on <html data-theme>. */
+/* The marketing pages wear the app's palette (dispatch-app web/src/styles/
+   tokens.css): Linear-style neutral greys, one blue for actions and links, and
+   amber only for what needs a person. Text pairs meet WCAG AA. Light or dark
+   follows the OS until the nav toggle stores a choice on <html data-theme>. */
 :root {
   color-scheme: light dark;
 
-  --bg: light-dark(#f9f9fa, #0f0f11);
-  --surface: light-dark(#fff, #161618);
-  --sunk: light-dark(#efeff0, #1b1a1a);
+  --bg: light-dark(#f9f9fa, #131313);
+  --surface: light-dark(#fff, #1b1a1a);
+  --sunk: light-dark(#efeff0, #08080a);
   --line: light-dark(#e2e2e2, #232426);
-  --line-strong: light-dark(#d4d4d7, #2e2f33);
-  --ink: light-dark(#282a30, #f7f8f8);
-  --ink-soft: light-dark(#3d3f47, #d0d6e0);
-  --muted: light-dark(#67666f, #949497);
-  --accent: #5e6ad2;
-  --accent-ink: light-dark(#4f5bc4, #8b93f0);
-  --accent-hover: light-dark(#4f5bc4, #6f7be0);
+  --line-strong: light-dark(#d4d4d7, #2e3133);
+  --ink: light-dark(#282a30, #fefeff);
+  --ink-soft: light-dark(#3d3f47, #e2e5e6);
+  --muted: light-dark(#6f6e77, #949497);
+  /* The app's dark accent (#3b82f6) under white text is 3.7:1, so filled buttons
+     keep the light blue in both themes; links and focus use the app's dark blues. */
+  --accent: #2563eb;
+  --accent-ink: light-dark(#2563eb, #60a5fa);
+  --accent-hover: #1d4ed8;
   --on-accent: #fff;
-  --signal: light-dark(#c86f0c, #f2994a);
-  --focus: light-dark(#5e6ad2, #7e86e8);
-  --code-bg: light-dark(#18181b, #0b0b0d);
-  --code-ink: #e6e6e8;
+  --signal: light-dark(#b45309, #f2994a);
+  --focus: light-dark(#2563eb, #3b82f6);
+  --code-bg: light-dark(#1b1a1a, #08080a);
+  --code-ink: #e2e5e6;
   --sans: 'Geist Variable', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
   --gutter: clamp(1rem, 4vw, 2.5rem);

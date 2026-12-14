@@ -10,12 +10,20 @@ export interface Release {
 export const releases: Release[] = [
   {
     v: VERSION,
+    title: 'Dispatch many at once',
+    points: [
+      'Select several tasks and dispatch them together.',
+      'Give a dispatch extra context from the Dispatch button’s menu.',
+      'Settings › Connectors: choose which MCP servers runs and the Overseer get.',
+      'Settings › Skills: see which skills agents load.',
+      'Attach images and files when you talk to the Overseer.',
+    ],
+  },
+  {
+    v: '1.0.15',
     title: 'Dispatch from anywhere in the app',
     points: [
       'Dispatch a task from its page, an issue row, ⌘K or the d key.',
-      'Choose which MCP connectors runs and the Overseer get.',
-      'Attach images and files when you talk to the Overseer.',
-      'See which skills an agent loads.',
       'Agents no longer end early by backgrounding jobs, and a run sent back no longer stops on an empty reply.',
     ],
   },

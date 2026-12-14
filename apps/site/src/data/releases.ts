@@ -10,6 +10,34 @@ export interface Release {
 export const releases: Release[] = [
   {
     v: VERSION,
+    title: 'Dispatch from anywhere in the app',
+    points: [
+      'Dispatch a task from its page, an issue row, ⌘K or the d key.',
+      'Choose which MCP connectors runs and the Overseer get.',
+      'Attach images and files when you talk to the Overseer.',
+      'See which skills an agent loads.',
+      'Agents no longer end early by backgrounding jobs, and a run sent back no longer stops on an empty reply.',
+    ],
+  },
+  {
+    v: '1.0.14',
+    title: 'Faster everywhere',
+    points: [
+      'The Overseer keeps its agent warm between messages and shows replies as they are written.',
+      'Big boards list five times faster, and the app stops fetching whole lists again on every change.',
+      'Every agent thinks at medium effort, and the phone app is restyled.',
+    ],
+  },
+  {
+    v: '1.0.13',
+    title: 'More on the phone',
+    points: [
+      'A paired phone reads docs and milestones and moves tasks across the board.',
+      'Phone notifications for what waits on you, failed runs and runs ready to merge. Off by default; switch them on in the phone’s Mac tab.',
+    ],
+  },
+  {
+    v: '1.0.12',
     title: 'Hub panels, and names instead of ids',
     points: [
       'A panel installed from the Hub shows under Your panels, with Open and Remove.',

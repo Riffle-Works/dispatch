@@ -2,8 +2,19 @@ import type { APIRoute } from 'astro';
 
 import { faqSections } from '../data/faq';
 import { releases } from '../data/releases';
-import { BREW, DMG, INSTALL, TEAM_SERVER, VERSION } from '../lib/downloads';
-import { REPO, SITE } from '../lib/seo';
+import {
+  APP_REPO,
+  BREW,
+  CORE_REPO,
+  DMG,
+  INSTALL,
+  PLUGIN,
+  RELEASES,
+  SERVER_REPO,
+  TEAM_SERVER,
+  VERSION,
+} from '../lib/downloads';
+import { SITE } from '../lib/seo';
 
 // /llms.txt: a plain-markdown brief for AI answer engines, so they describe
 // Dispatch from its own facts. Its FAQ and releases come from the same data the
@@ -20,6 +31,7 @@ Current version: ${VERSION}. Platform: macOS 13 or later (one universal build fo
 ## What Dispatch does
 
 - The Overseer: you say what you want; it plans tasks on a board and sends agents to them. It names tasks rather than ids and asks for approvals with buttons in the chat. A Main Overseer hands work to an Overseer per project and passes your messages into running sessions; folders inside a monorepo can be projects.
+- Dispatch button: dispatch a task from its page, an issue row, ⌘K or the d key, or select several tasks and send them with extra context.
 - Agents run as their own CLIs: Claude Code and Codex, on your machine, with your own sign-in or API key.
 - Coming in: the Overseer interrupts only for an agent's question, a tool approval, failed checks or a pull request ready to merge.
 - Agents work a queue over MCP: \`task_next\`, \`task_claim\`, \`task_release\` and \`task_set\`; new tasks go through the Overseer with \`task_request\`.
@@ -44,7 +56,8 @@ Current version: ${VERSION}. Platform: macOS 13 or later (one universal build fo
 
 - Solo: free. Your machine, your agents, every local feature.
 - Team: free for every seat, on the hosted team server.
-- The core (daemon, CLI, protocol) is Apache-2.0. The desktop app is FSL-1.1-ALv2 and becomes Apache-2.0 two years after each release. The team server is under the Elastic License 2.0.
+- Dispatch is three repositories: [the core](${CORE_REPO}) (a Rust background process, one per machine, with one API and the \`dispatch-core\` CLI), [the app](${APP_REPO}) (a Tauri, React and shadcn Mac app, plus an iPhone app in TestFlight) and [the hosted team server](${SERVER_REPO}).
+- The core (background process and CLI) is Apache-2.0. The desktop app is FSL-1.1-ALv2 and becomes Apache-2.0 two years after each release. The team server is under the Elastic License 2.0.
 
 ## Common questions
 
@@ -66,7 +79,9 @@ ${faqSections
 - [Changelog](${SITE}/changelog): what changed in each release.
 - [Privacy](${SITE}/privacy): what this website collects.
 - [Team server privacy](${TEAM_SERVER}/privacy) and [terms](${TEAM_SERVER}/terms)
-- [Source on GitHub](${REPO})
+- Source: [core](${CORE_REPO}), [app](${APP_REPO}), [team server](${SERVER_REPO})
+- [Releases on GitHub](${RELEASES})
+- [Claude Code plugin](${PLUGIN})
 
 ## Releases
 

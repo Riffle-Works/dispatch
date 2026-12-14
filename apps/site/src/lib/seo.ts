@@ -1,7 +1,14 @@
-import { DMG, RELEASES, VERSION } from './downloads';
+import {
+  APP_REPO,
+  CORE_REPO,
+  DMG,
+  RELEASES,
+  SERVER_REPO,
+  VERSION,
+} from './downloads';
 
 export const SITE = 'https://dispatch.foo';
-export const REPO = 'https://github.com/wsoule/dispatch';
+const REPO = 'https://github.com/wsoule/dispatch';
 export const DESCRIPTION =
   'Talk to your Overseer: it plans the work, sends Claude Code and Codex to do it on your machine, and flags you only when a task needs you. Finished work lands as a GitHub pull request.';
 
@@ -30,7 +37,7 @@ export const organization = {
   url: SITE,
   logo: `${SITE}/favicon.svg`,
   email: 'hello@dispatch.foo',
-  sameAs: [REPO],
+  sameAs: [REPO, CORE_REPO, APP_REPO, SERVER_REPO],
 };
 
 export const website = {

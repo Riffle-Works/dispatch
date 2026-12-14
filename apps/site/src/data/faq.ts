@@ -19,7 +19,7 @@ export const pricingFaq: [string, string][] = [
   ],
   [
     'Is Dispatch open source?',
-    'Partly. The core (the background process, its CLI and its protocol) is Apache-2.0. The desktop app is FSL-1.1-ALv2: source-available, and each release becomes Apache-2.0 two years after it ships. The team server is under the Elastic License 2.0.',
+    'Partly. The core (the background process and its CLI, github.com/wsoule/dispatch-core) is Apache-2.0. The app (github.com/wsoule/dispatch-app) is FSL-1.1-ALv2: source-available, and each release becomes Apache-2.0 two years after it ships. The team server (github.com/wsoule/dispatch-server) is under the Elastic License 2.0.',
   ],
   [
     'What does the FSL allow?',

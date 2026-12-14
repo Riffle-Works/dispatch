@@ -1,4 +1,6 @@
 ---
+import { RELEASES } from '../../lib/downloads';
+
 // The sticky site header. On phones the links fold into a Menu disclosure
 // (a plain <details>, so it works without script).
 const links: [string, string][] = [
@@ -7,7 +9,7 @@ const links: [string, string][] = [
   ['Pricing', '/pricing'],
   ['FAQ', '/faq'],
   ['Changelog', '/changelog'],
-  ['GitHub', 'https://github.com/wsoule/dispatch'],
+  ['Releases', RELEASES],
 ];
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---

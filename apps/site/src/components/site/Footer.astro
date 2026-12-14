@@ -1,5 +1,13 @@
 ---
-import { RELEASES, TEAM_SERVER, VERSION } from '../../lib/downloads';
+import {
+  APP_REPO,
+  CORE_REPO,
+  PLUGIN,
+  RELEASES,
+  SERVER_REPO,
+  TEAM_SERVER,
+  VERSION,
+} from '../../lib/downloads';
 
 // The site footer: the mark, then link columns.
 const columns: [string, [string, string][]][] = [
@@ -16,7 +24,7 @@ const columns: [string, [string, string][]][] = [
     [
       ['Docs', '/docs'],
       ['FAQ', '/faq'],
-      ['Source on GitHub', 'https://github.com/wsoule/dispatch'],
+      ['Claude Code plugin', PLUGIN],
       ['Releases', RELEASES],
     ],
   ],
@@ -61,8 +69,9 @@ const columns: [string, [string, string][]][] = [
   </div>
   <div class="wrap legal">
     <p>
-      The core is Apache-2.0. The app is FSL-1.1-ALv2 and becomes Apache-2.0 two years after each
-      release. The team server is under the Elastic License 2.0.
+      Source: <a href={CORE_REPO}>core</a> (Apache-2.0), <a href={APP_REPO}>app</a> (FSL-1.1-ALv2,
+      Apache-2.0 two years after each release), <a href={SERVER_REPO}>team server</a> (Elastic License
+      2.0).
     </p>
   </div>
 </footer>

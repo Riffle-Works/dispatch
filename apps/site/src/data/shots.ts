@@ -15,13 +15,13 @@ export const WIDTHS = [900, 1600] as const;
 // Slots marked placeholder hold a plain labelled frame until the real
 // screenshot is captured; replace their files and alt text together.
 export const shots = {
-  // Placeholder: tasks selected, the bottom bar's Dispatch split button open
-  // on its Extra context box.
+  // Tasks selected, the bottom bar's Dispatch split button open on its
+  // extra context box.
   dispatch: {
     file: 'dispatch-select',
     width: 1600,
-    height: 1000,
-    alt: 'Placeholder for a screenshot: several tasks selected and dispatched together from the bottom bar, with extra context.',
+    height: 997,
+    alt: 'The Tasks page in Dispatch with three tasks checked under To do. The bar at the bottom reads 3 selected with a Dispatch button, and its menu is open on a box of extra context for the agents: use the provider’s sandbox for every charge, and keep each change behind the checkout_v2 flag.',
   },
   // Placeholder: teammates online and their agents' messages with yours.
   team: {
@@ -30,19 +30,19 @@ export const shots = {
     height: 1000,
     alt: 'Placeholder for a screenshot: teammates online, what their agents are doing, and a message between agents.',
   },
-  // Placeholder: a mod panel, like Today, open in the window.
+  // A mod panel, Today, open in the window.
   mods: {
     file: 'mods',
     width: 1600,
-    height: 1000,
-    alt: 'Placeholder for a screenshot: the Today panel, a mod, open in the Dispatch window.',
+    height: 997,
+    alt: 'Today, a panel.tsx mod, open in Dispatch and listed under Your panels in the sidebar: five tasks whose runs landed today, each with the time it landed.',
   },
-  // Placeholder: the Mac app and the CLI side by side on the same core.
+  // The Mac app and the CLI side by side on the same core.
   cliApp: {
     file: 'cli-app',
     width: 1600,
     height: 1000,
-    alt: 'Placeholder for a screenshot: the Mac app and a terminal running dispatch-core, showing the same runs.',
+    alt: 'The Dispatch window with six tasks under Running, beside a terminal on the same core: dispatch-core task list prints the same six working tasks by key and title, and dispatch-core run list counts six runs working and five landed.',
   },
   // The Overseer between Coming in and Going out.
   overseer: {
@@ -58,19 +58,19 @@ export const shots = {
     height: 1000,
     alt: 'A finished run in Dispatch: the agent’s steps on the flaky price test, the diff of its change, a passed test check, and Merge and Dismiss under Ready to land.',
   },
-  // Issues across every project, grouped by status.
+  // Tasks across every project, grouped Running, To do and Done.
   board: {
     file: 'board',
     width: 1600,
-    height: 1000,
-    alt: 'Issues in Dispatch across three projects, grouped into Draft, Ready, Working and In review, each row with its key, title, labels, points and assignee.',
+    height: 997,
+    alt: 'The Tasks page in Dispatch across three projects: two follow-ups, then six tasks under Running with how long their agents have worked, eleven under To do and Done folded below, each row with its key, title, labels, points and assignee.',
   },
-  // A task open in the modal over Issues.
+  // A task open in the modal over Tasks.
   task: {
     file: 'task',
     width: 1600,
-    height: 1000,
-    alt: 'A task open in a window over the Issues list: its Markdown description with a checklist and code, three sub-issues with their progress, the two tasks it blocks, and a comment. On the right, its status, priority, assignee, estimate, labels, project and milestone, each editable in place.',
+    height: 997,
+    alt: 'A task open in a window over the Tasks page: its Markdown description with a list and code, three sub-tasks with their progress, the two tasks it blocks, its working run with Open run at the top, and a comment. On the right, its status, priority, assignee, estimate, labels, project and milestone, each editable in place.',
   },
   week: {
     file: 'week',

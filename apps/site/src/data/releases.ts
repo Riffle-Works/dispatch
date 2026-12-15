@@ -10,6 +10,17 @@ export interface Release {
 export const releases: Release[] = [
   {
     v: VERSION,
+    title: 'Tasks first',
+    points: [
+      'Tasks opens first: Running, To do and Done, with follow-ups on top.',
+      'Click a task to open it in a window over the list.',
+      'Every run gets a security review; findings show on the run and the task.',
+      'Watch a command or a run, and get told when it changes.',
+      'When the Mac is busy, new runs wait and start on their own when it calms.',
+    ],
+  },
+  {
+    v: '1.0.16',
     title: 'Dispatch many at once',
     points: [
       'Select several tasks and dispatch them together.',

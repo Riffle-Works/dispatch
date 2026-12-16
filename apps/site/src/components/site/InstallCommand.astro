@@ -3,16 +3,18 @@ import { BREW } from '../../lib/downloads';
 
 // A one-line command with a copy button: by default the Homebrew install, which
 // the home hero, the closing section and /download show; /hub passes each
-// mod's install line.
+// mod's install line. shell={false} drops the $ for text that is not a command,
+// like the line pasted into an agent.
 interface Props {
   command?: string;
   label?: string;
+  shell?: boolean;
 }
-const { command = BREW, label = 'Copy the install command' } = Astro.props;
+const { command = BREW, label = 'Copy the install command', shell = true } = Astro.props;
 ---
 
 <div class="install">
-  <code><span class="prompt" aria-hidden="true">$</span> {command}</code>
+  <code>{shell && <span class="prompt" aria-hidden="true">$</span>} {command}</code>
   <button type="button" data-copy={command} aria-label={label}>Copy</button>
 </div>
 

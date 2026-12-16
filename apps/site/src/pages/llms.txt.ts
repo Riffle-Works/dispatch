@@ -72,6 +72,7 @@ ${faqSections
 
 - [Home](${SITE}/): what Dispatch is, with screenshots of the app.
 - [Download](${SITE}/download): the install lines and the DMG.
+- [Agent setup](${SITE}/setup.md): steps a coding agent follows to install Dispatch and connect itself.
 - [Docs](${SITE}/docs): getting started, connecting your own agent over MCP, and setting up a team.
 - [Hub](${SITE}/hub): mods for the app, listed at ${SITE}/hub/index.json; the app previews each one's code at its pinned commit before installing it (Settings › Hub).
 - [Pricing](${SITE}/pricing): Solo and Team.

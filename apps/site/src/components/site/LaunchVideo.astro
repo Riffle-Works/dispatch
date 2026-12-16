@@ -1,0 +1,55 @@
+---
+// The launch video in a window frame. It is silent and captioned, so it plays
+// muted on its own unless the visitor asks for reduced motion; the controls
+// stay for pausing and scrubbing.
+const alt =
+  'A 40 second silent video of Dispatch: a whole milestone dispatched from the Graph, its agents running on the Tasks page, the Overseer asking for one approval, a finished run merged, follow-ups, a teammate’s agents asking a question, and the same tasks listed from the command line.';
+---
+
+<figure class="video">
+  <video
+    controls
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="/video/dispatch-launch-poster.webp"
+    width="1920"
+    height="1080"
+    aria-label={alt}
+    data-launch-video
+  >
+    <source src="/video/dispatch-launch.mp4" type="video/mp4" />
+  </video>
+</figure>
+
+<script>
+  // Starts the video only when it is on screen and motion is welcome.
+  const video = document.querySelector<HTMLVideoElement>('[data-launch-video]');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (video && !still) {
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) void video.play().catch(() => undefined);
+        else video.pause();
+      },
+      { threshold: 0.4 }
+    ).observe(video);
+  }
+</script>
+
+<style>
+  .video {
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: #08080a;
+    box-shadow: 0 24px 60px -32px rgb(0 0 0 / 35%);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+</style>

@@ -100,7 +100,7 @@ export const shots = {
     file: 'graph',
     width: 1600,
     height: 1000,
-    alt: 'Graph at the milestone level: seven milestones as cards with their progress, arrows for what waits on what, and beside them the longest open chain, the tasks ready to start and the two that need you.',
+    alt: 'Graph at the milestone level: milestones as cards with their progress and a Dispatch milestone button, arrows for what waits on what, and one milestone running with 3 agents and 1 task queued for the next wave.',
   },
   // Settings › Linear, before signing in.
   linear: {

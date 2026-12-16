@@ -10,6 +10,15 @@ export interface Release {
 export const releases: Release[] = [
   {
     v: VERSION,
+    title: 'Dispatch a milestone',
+    points: [
+      'Dispatch milestone on the Graph starts agents on every task that is ready.',
+      'Each next task starts on its own when what it waits on lands, until the milestone is done.',
+      'The card shows how many are running and queued; Stop is under ▾.',
+    ],
+  },
+  {
+    v: '1.0.18',
     title: 'Cloud machines',
     points: [
       'Add your own box over SSH, or a Railway server, with `dispatch-core cloud add`; runs on shared projects can start there.',

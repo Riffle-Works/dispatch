@@ -1,0 +1,30 @@
+---
+import { AGENT_LINE } from '../../lib/agentSetup';
+import InstallCommand from './InstallCommand.astro';
+
+// The one line people paste into Claude Code, Codex or Cursor so the agent
+// installs and connects Dispatch by following /setup.md. Home hero and
+// /download show it.
+---
+
+<div class="agent">
+  <p class="label">Using an agent? Paste this. <a href="/setup.md">Read the steps</a></p>
+  <InstallCommand command={AGENT_LINE} label="Copy the agent prompt" shell={false} />
+</div>
+
+<style>
+  .agent {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 40rem;
+    min-width: 0;
+  }
+  .label {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .label a {
+    color: var(--ink-soft);
+    text-underline-offset: 3px;
+  }
+</style>

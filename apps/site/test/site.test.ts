@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 
 import { shots, WIDTHS } from '../src/data/shots';
 import type { Shot } from '../src/data/shots';
+import { AGENT_LINE } from '../src/lib/agentSetup';
 import { BREW, DMG, INSTALL, VERSION } from '../src/lib/downloads';
 
 const page = async (path: string): Promise<string> => {
@@ -205,6 +206,22 @@ test('llms.txt briefs AI answer engines with the version and install line', asyn
   expect(llms).toContain(BREW);
   expect(llms).toContain(INSTALL);
   expect(llms).toContain('### The basics');
+});
+
+test('home and /download offer the agent line, and /setup.md holds its steps', async () => {
+  expect(html).toContain(AGENT_LINE);
+  expect(await page('/download/index.html')).toContain(AGENT_LINE);
+  const setup = await page('/setup.md');
+  expect(setup.startsWith('# Set up Dispatch\n')).toBe(true);
+  for (const line of [
+    BREW,
+    INSTALL,
+    DMG,
+    'dispatch-core mcp install',
+    'dispatch-core project add .',
+  ]) {
+    expect(setup).toContain(line);
+  }
 });
 
 // The old protocol pages still build, unlinked, until the spec is rewritten

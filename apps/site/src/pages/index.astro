@@ -1,4 +1,5 @@
 ---
+import AgentPrompt from '../components/site/AgentPrompt.astro';
 import GetIt from '../components/site/GetIt.astro';
 import PlanningTabs from '../components/site/PlanningTabs.astro';
 import Shot from '../components/site/Shot.astro';
@@ -44,6 +45,7 @@ $ dispatch-core mcp install claude-code`;
         asks you only when a task needs you.
       </p>
       <GetIt />
+      <div class="agent-prompt"><AgentPrompt /></div>
     </div>
     <div class="wrap stage">
       <Shot name="graph" eager />
@@ -177,6 +179,9 @@ $ dispatch-core mcp install claude-code`;
     font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
     line-height: 1.5;
     text-wrap: pretty;
+  }
+  .agent-prompt {
+    margin-top: 1.75rem;
   }
   .stage {
     margin-top: clamp(3rem, 7vw, 5rem);

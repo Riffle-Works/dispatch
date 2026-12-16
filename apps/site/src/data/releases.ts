@@ -10,6 +10,16 @@ export interface Release {
 export const releases: Release[] = [
   {
     v: VERSION,
+    title: 'Cloud machines',
+    points: [
+      'Add your own box over SSH, or a Railway server, with `dispatch-core cloud add`; runs on shared projects can start there.',
+      'Copying sign-ins, joining teams and starting runs on another machine each need your approval.',
+      'Set when the Mac counts as busy with `dispatch-core machine pace set`, or turn it off.',
+      'Tasks with a live run show under Running, and checkboxes are easier to see.',
+    ],
+  },
+  {
+    v: '1.0.17',
     title: 'Tasks first',
     points: [
       'Tasks opens first: Running, To do and Done, with follow-ups on top.',

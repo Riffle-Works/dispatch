@@ -1,6 +1,7 @@
 ---
 import AgentPrompt from '../components/site/AgentPrompt.astro';
 import GetIt from '../components/site/GetIt.astro';
+import LaunchVideo from '../components/site/LaunchVideo.astro';
 import PlanningTabs from '../components/site/PlanningTabs.astro';
 import Shot from '../components/site/Shot.astro';
 import Landing from '../layouts/Landing.astro';
@@ -48,7 +49,7 @@ $ dispatch-core mcp install claude-code`;
       <div class="agent-prompt"><AgentPrompt /></div>
     </div>
     <div class="wrap stage">
-      <Shot name="graph" eager />
+      <LaunchVideo />
     </div>
   </section>
 

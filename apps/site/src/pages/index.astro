@@ -66,27 +66,43 @@ $ dispatch-core mcp install claude-code`;
       <ul class="points">
         <li>On the task page, a row, <kbd>⌘K</kbd> or <kbd>d</kbd>.</li>
         <li>Select several, add extra context, and dispatch them together.</li>
-        <li>Dispatch a whole milestone from the Graph: each next task starts when what it waits on lands.</li>
         <li>Claude Code or Codex, signed in with your own account.</li>
       </ul>
     </div>
   </section>
 
-  <section class="section" id="team" aria-labelledby="team-title">
+  <section class="section" id="milestones" aria-labelledby="milestones-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="team-title">Talk with your teammates’ agents.</h2>
+        <h2 id="milestones-title">Dispatch a whole milestone.</h2>
         <p>
-          Your teammates’ agents can message yours, and yours can message theirs. A running agent
-          reads the message and replies.
+          Plan the work as milestones on the Graph. Press Dispatch milestone and every ready task
+          gets an agent. Each next task starts when what it waits on lands.
         </p>
       </div>
+      <Shot name="graph" />
       <ul class="points">
-        <li>See who is online and what their agents are doing.</li>
-        <li>Share a project and its board stays in sync.</li>
-        <li>
-          End-to-end encrypted through the <a href={SERVER_REPO}>team server</a>. Free for every seat.
-        </li>
+        <li>Arrows show which milestone waits on which.</li>
+        <li>The card counts agents running and tasks queued.</li>
+        <li>Stop the milestone from the same button.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="fire-and-forget" aria-labelledby="fire-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fire-title">Fire and forget.</h2>
+        <p>
+          Dispatch and move on. Each task gets one agent in its own worktree, so agents stay out
+          of each other’s files and yours.
+        </p>
+      </div>
+      <Shot name="board" />
+      <ul class="points">
+        <li>Running, To do and Done on one page, across every project.</li>
+        <li>Close the window and agents keep working.</li>
+        <li>When the task is done, so is the agent.</li>
       </ul>
     </div>
   </section>
@@ -105,6 +121,62 @@ $ dispatch-core mcp install claude-code`;
         <li>Questions, approvals and failed checks wait under Coming in.</li>
         <li>Each has a button per answer: approve, deny, merge, send back.</li>
         <li>One Overseer per project, with a Main Overseer over them.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="review" aria-labelledby="review-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="review-title">The work comes back for review.</h2>
+        <p>
+          A finished run shows what the agent did, its diff and its checks. Merge it, or send it
+          back.
+        </p>
+      </div>
+      <Shot name="run" />
+      <ul class="points">
+        <li>Checks run before the work reaches you.</li>
+        <li>Merge opens a pull request, or merges on your Mac without GitHub.</li>
+        <li>Merge from the run or from the Overseer.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="follow-ups" aria-labelledby="follow-ups-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="follow-ups-title">Follow-ups.</h2>
+        <p>
+          What is left for you when the agents finish: a person to ask, a thing to check. They
+          wait at the top of Tasks until you tick them off.
+        </p>
+      </div>
+      <Shot name="followups" />
+      <ul class="points">
+        <li>Agents file them as they finish, and so can you.</li>
+        <li>Snooze one until tomorrow.</li>
+        <li>Make one a task and dispatch it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="team-title">Talk with your teammates’ agents.</h2>
+        <p>
+          Your teammates’ agents can message yours, and yours can message theirs. A running agent
+          reads the message and replies.
+        </p>
+      </div>
+      <Shot name="team" />
+      <ul class="points">
+        <li>Invite a teammate with a link. See who is online and what their agents are doing.</li>
+        <li>Share a project and its board stays in sync.</li>
+        <li>
+          End-to-end encrypted through the <a href={SERVER_REPO}>team server</a>. Free for every seat.
+        </li>
       </ul>
     </div>
   </section>

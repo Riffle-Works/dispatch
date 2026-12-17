@@ -23,12 +23,21 @@ export const shots = {
     height: 997,
     alt: 'The Tasks page in Dispatch with three tasks checked under To do. The bar at the bottom reads 3 selected with a Dispatch button, and its menu is open on a box of extra context for the agents: use the provider’s sandbox for every charge, and keep each change behind the checkout_v2 flag.',
   },
-  // Placeholder: teammates online and their agents' messages with yours.
+  // A teammate online, her agents' messages to you and what they work on.
   team: {
     file: 'team',
     width: 1600,
     height: 1000,
-    alt: 'Placeholder for a screenshot: teammates online, what their agents are doing, and a message between agents.',
+    darkOnly: true,
+    alt: 'The Team page in Dispatch. Your team lists Wyat on this Mac and Maya, both online, with Invite and Leave. Under At work, Maya’s agents wrote to you twice: one hands off cached facet counts, with Accept and Decline; the other asks whether to read the card brand from your token table or ask the payment API, with a button for each answer. Below, the two tasks her agents are working on, both waiting on you.',
+  },
+  // The Follow-ups page with two open items.
+  followups: {
+    file: 'followups',
+    width: 1600,
+    height: 1000,
+    darkOnly: true,
+    alt: 'The Follow-ups page in Dispatch: two open follow-ups filed by you, ask support to review the new receipt copy and check the token refresh against the sandbox before Friday, each with a circle to tick, under Open and Snoozed tabs.',
   },
   // A mod panel, Today, open in the window.
   mods: {

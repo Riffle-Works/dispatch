@@ -30,10 +30,13 @@ export function indexablePaths(): string[] {
 
 const ORG_ID = `${SITE}/#organization`;
 
+// Dispatch is operated by Riffle Works LLC, the publisher of every page.
 export const organization = {
   '@type': 'Organization',
   '@id': ORG_ID,
-  name: 'Dispatch',
+  name: 'Riffle Works LLC',
+  legalName: 'Riffle Works LLC',
+  brand: { '@type': 'Brand', name: 'Dispatch' },
   url: SITE,
   logo: `${SITE}/favicon.svg`,
   email: 'hello@dispatch.foo',
